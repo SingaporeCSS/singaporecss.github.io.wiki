@@ -1,17 +1,24 @@
-The SingaporeCSS website is hosted on GitHub, because we are an organisation with an operating budget of zero dollars. The site itself is built with Jekyll (don't judge), and makes use of Jekyll's out-of-the-box [data files](https://jekyllrb.com/docs/datafiles/) for most of the information management. Styles are written in `.scss` files and will be compiled with Gulp (^v.4). Because we continously strive to be the most anyhowly meet-up in Singapore, the `package.json` file is always updated with the latest dependencies, just because. You can use [npm-check-updates](https://www.npmjs.com/package/npm-check-updates) from your command line to do this.
+The SingaporeCSS website is hosted on GitHub, because we are an organisation with an operating budget of zero dollars. The site itself is built with Jekyll (don't judge), and makes use of Jekyll's out-of-the-box [data files](https://jekyllrb.com/docs/datafiles/) for most of the information management. Styles are written in `.scss` files and will be compiled with Gulp (^v.4). 
+
+Because we continously strive to be the most anyhowly meet-up in Singapore, the `package.json` file is always updated with the latest dependencies, just because. You can use [npm-check-updates](https://www.npmjs.com/package/npm-check-updates) from your command line to do this.
 
 ## For updating website with monthly recaps
 
 If you don't really care about the architecture of the site or Jekyll in general but need to update the website with meetup recaps or something, this section will suffice. Basically, how the site is set up, the latest blog post's content will be displayed on the home page by default.
 
-Usually, when the meetup is over, and Engineers.SG releases the videos, we will do a meetup recap. The steps are as follows:
-1. Create a post for the next month's Talk.CSS
-2. Update the `speakers.yml` file in the *_data* folder
+Usually, when the meetup is over, and Engineers.SG releases the videos, we will do a meetup recap. The steps are as follows, noting that Step 1 is for the next month's Talk.CSS, while Step 2 onwards covers instructions for the current month's meetup recap:
+
+1. Create a post for the next month's Talk.CSS, this will become the new content on the home page
+    - This file should be in the */_posts* folder
+    - The filename is in the format YYYY-MM-DD-XX.markdown, where YYYY-MM-DD is the date you are creating the post, and XX is the meetup count
+    - Copy the content of the post from the `template.markdown` file in the */_drafts* folder and update the relevant front matter
+
+2. Update the `speakers.yml` file in the */_data* folder
     - You only need to add a new entry for a speaker who has never spoken at Talk.CSS before
     - The format for a speaker entry is as follows:
         ```
         39:
-          SPEKAER_SHORTCODE:
+          SPEKAER_SHORTCODE: // Should match the shortcode field below
               name: "SPEAKER_NAME"  // Speaker's full name
               twitter: "SPEAKER_TWITTER_ACC"  // Speaker's twitter account, if not, GitHub also supported, otherwise just delete the field
               shortcode: "SPEAKER_SHORTCODE"  // Used as a reference key in the meetups.yml file, should match the string used 1 level up 
@@ -19,17 +26,19 @@ Usually, when the meetup is over, and Engineers.SG releases the videos, we will 
         ```
     - On the *Speakers* page, there is a count of total speakers which reads from this file. So if you change the format, check if you broke anything.
 
-3. Update the `videos.yml` file in the *_data* folder
+3. 
+
+4. Update the `videos.yml` file in the *_data* folder
     - The format for upcoming meetups are as follows:
         ```
-        TALK_SHORTCODE:
-          title: "TALK_TITLE"
-          link: "YOUTUBE_URL"
-          shortcode: "TALK_SHORTCODE"
-          description: "TALK_DESCRIPTION"
+        TALK_SHORTCODE:  // Should match the shortcode field below
+          title: "TALK_TITLE"  // Self explanatory
+          link: "YOUTUBE_URL"  // Right-click and copy from the Youtube video
+          shortcode: "TALK_SHORTCODE"  // Use the format sXX0X, where the first XX is meetup number, and the second X is the talk order, so first talk in Talk.CSS #39 is s3901
+          description: "TALK_DESCRIPTION"  // Be creative, as long as it's relevant to the actual talk, it's fine
         ```
         
-4. Update the `meetups.yml` file in the *_data* folder
+5. Update the `meetups.yml` file in the *_data* folder
     - The format for upcoming meetups are as follows:
         ```
         39:
@@ -37,7 +46,7 @@ Usually, when the meetup is over, and Engineers.SG releases the videos, we will 
             - ref: mystery
             - ref: mystery
         ```
-        By default, choosing mystery will put the blue kittencorn as the generic placeholder for speakers
+        By default, choosing mystery will put the blue kittencorn as the generic placeholder for speakers, so use this when nothing is confirmed, otherwise, make sure the speaker exists in the `speaker.yml` file then reference using the speaker shortcode.
     - For completed meetups, the format is as follows:
         ```
         38:
@@ -52,7 +61,17 @@ Usually, when the meetup is over, and Engineers.SG releases the videos, we will 
           speakers:
             - ref: SPEAKER_SHORTCODE
         ```
-     
+6. Wipe out the existing content of the post (not the front matter), and replace with a paragraph or 2 of whatever you feel like saying about the meetup that just happened. Also, remember to remove the front matter field of `novideo` if Engineers.SG managed to record successfully.
+
+7. Create the image assets for each video. Get a Figma account, if you don't have one, and ask Hui Jing to give you access to the working file.
+    - Update the title on the image, adjusting the font size and positioning to make sure everything is aligned
+    - Export as JPG at 1x size and 0.5x size, you should get a file that is 860x484 and 430x242 respectively
+    - Name the images according to the video shortcode, e.g. s3801@2x.jpg and s3801.jpg
+    - Create a folder in the */assets/img/videos* folder and name it *talk-XX* according to the meetup count
+    - Optimise the 2 exported images (via TinyPNG or whatever you want to use), then put the optimised images in the folder created in the above step 
+
+### Details about the implementation
+
 Blog posts exist in the *_posts* folder and are titled in numerical order. File naming convention is based on the Jekyll default, so for example, the entry for Talk.CSS #39 would look like this:
 ```
 2019-04-25-39.markdown
