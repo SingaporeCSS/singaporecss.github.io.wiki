@@ -26,7 +26,9 @@ Usually, when the meetup is over, and Engineers.SG releases the videos, we will 
         ```
     - On the *Speakers* page, there is a count of total speakers which reads from this file. So if you change the format, check if you broke anything.
 
-3. 
+3. Ask the speaker for their favourite headshot. If they don't provide one, feel free to Google-stalk them until you find one you like. Preferably find one of a higher resolution because you may need to do some manual cropping until you get a square headshot.
+    - Generate 2 headshot files of 256x256 and 128x128 respectively. Make sure you name them to match the speaker shortcode in the `speakers.yml` file
+    - Optimise the headshots and put them in the */assets/img/speakers* folder. Consult other headshots for reference if you are confused
 
 4. Update the `videos.yml` file in the *_data* folder
     - The format for upcoming meetups are as follows:
@@ -98,6 +100,19 @@ novideos: true
 - `event-id` is the meetup.com ID generated when you create a new meetup. It's a 9-digit number, and can be found at the end of your meetup URL.
 - `meetup` is additional front-matter to indicate the meetup count, and will be used in other places. Number should match that of the title.
 - `novideos` is a boolean to indicate if there are videos for the meetup or not, can also be an indicator of whether the meetup has taken place or not, because no meetup then no videos. If there are videos and you want them displayed, just remove this line altogether
+
+This site is actually quite heavily templated because Hui Jing was tired of copy and pasting markup from page to page and decided it was a better idea to manage data in data files and populate that data via variables in the template files instead.
+
+A lot of it hinges on naming files correctly to make sure they match with shortcodes and meetup counts. If you've never used Jekyll before, Hui Jing apologies for making you do occasional maintanence work on this site. If somehow Hui Jing is incapacitated and you have to take over, you can always redo the whole site in an implementation of your choice.
+
+Jekyll supports both **includes**, which are read out of the */_includes* folder and **template** files for layout, which are read out of the */_layouts* folder.
+
+The following components of the site are repeated on numerous pages and hence implemented as includes:
+- Site metadata, `head.html`
+- Site header, `header.html`
+- Site footer, `footer.html`
+- Newsletter sign up form, `newsletter.html`
+- Standard 
 
 For additional information, kindly refer to [documentation on Jekyll posts](https://jekyllrb.com/docs/posts/)
 
