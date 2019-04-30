@@ -90,6 +90,7 @@ categories: meetup
 event-id: EVENT_ID_FROM_MEETUP.COM
 meetup: XX
 novideos: true
+news: MMM YYYY
 ---
 ```
 - `layout` is a Jekyll default which determines which template your post/page is using. Use `post` for this value.
@@ -100,6 +101,7 @@ novideos: true
 - `event-id` is the meetup.com ID generated when you create a new meetup. It's a 9-digit number, and can be found at the end of your meetup URL.
 - `meetup` is additional front-matter to indicate the meetup count, and will be used in other places. Number should match that of the title.
 - `novideos` is a boolean to indicate if there are videos for the meetup or not, can also be an indicator of whether the meetup has taken place or not, because no meetup then no videos. If there are videos and you want them displayed, just remove this line altogether
+- `news` also acts like a boolean, in that, if this field exists then the recap page will have a link to the HTML & CSS news of the month for that month, enter the appropriate month and year as the value. Use if HTML & CSS news was not recorded
 
 This site is actually quite heavily templated because Hui Jing was tired of copy and pasting markup from page to page and decided it was a better idea to manage data in data files and populate that data via variables in the template files instead.
 
@@ -112,7 +114,10 @@ The following components of the site are repeated on numerous pages and hence im
 - Site header, `header.html`
 - Site footer, `footer.html`
 - Newsletter sign up form, `newsletter.html`
-- Standard 
+- Standard recap layout, which includes CSS colour of the month, video list, text link to HTML & CSS news if not recorded, and a Codepen option we never use, `recap.html`
+- Speaker info for that month's meetup, `speakers.html`
+
+There are only 3 standard layouts, `default`, which is the structure of the site and the base markup, `page` for anything which is not a post, and `post` for each meetup's recap and info.
 
 For additional information, kindly refer to [documentation on Jekyll posts](https://jekyllrb.com/docs/posts/)
 
